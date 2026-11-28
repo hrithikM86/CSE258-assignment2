@@ -1,0 +1,3 @@
+Model: factorization_machine, selected epoch: 17
+Test (22,363 users): Recall@10=0.027411, NDCG@10=0.013375
+Test without boundary ties (8,003 users): Recall@10=0.023241, NDCG@10=0.011256
