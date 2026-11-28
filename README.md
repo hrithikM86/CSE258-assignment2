@@ -1,235 +1,197 @@
 # CSE 258 Assignment 2
 
-We use Amazon Beauty reviews to predict the next product a user will review. We compare SASRec and gSASRec, then test whether product features or adaptive negative sampling improve gSASRec.
+We predict the next product a user will review using Amazon Beauty 2014 5-core reviews. We compare SASRec-family models with lecture benchmarks and investigate product text, historical ratings, and semantic negative sampling.
 
-## Get started
+## Models
 
-From the repository root, restore the shared dataset and set up Python:
+| Model | Description | Owner | Reference |
+|---|---|---|---|
+| SASRec | Causal self-attention over product histories | Vanshik | [Paper](https://arxiv.org/abs/1808.09781) |
+| gSASRec | SASRec-style backbone trained with 32 negatives and gBCE | Hrithik | [Paper](https://arxiv.org/abs/2308.07192) |
+| gSASRec + text | Adds projected, frozen product text embeddings to history inputs | Hrithik | [Implementation](gsasrec_text/model.py) |
+| gSASRec + text + ratings | Also adds embeddings of historical star ratings | Hrithik | [Implementation](gsasrec_text_rating/model.py) |
+| gSASRec sampling variants | Uniform control, fixed semantic mixture, epoch curriculum, and confidence-adaptive sampling | Vanshik | [Experiment report](gsasrec_adaptive/README.md) |
+| Item-based CF | Sums Jaccard similarities to previously reviewed products | Vanshik | [Recommendation slides](slides/recommendation.pdf) |
+| BPR matrix factorization | Learns personalized user–product ranking factors | Vanshik | [Recommendation slides](slides/recommendation.pdf) |
+| FPMC | Combines user preferences with the latest product's transition score | Hrithik | [Temporal slides](slides/temporal.pdf) |
+| Factorization machine + text + ratings | Learns pairwise feature interactions using IDs, product/history text, and historical rating proportions | Hrithik | [Content and structure slides](slides/content%20and%20structure.pdf) |
+| Popularity | Ranks products by training review count | Shared reference | [Baseline report](course_baselines/README.md) |
+
+## Results
+
+These are seed-42 results from local Mac experiments. Checkpoints and settings were selected using validation NDCG@10 before test evaluation. All-user evaluation covers 22,363 users and the full 12,101-product catalog, filtering previously observed products. Bold numbers mark the best value in each column within its model family.
+
+### SASRec family
+
+| Model | Val Recall@10 | Val NDCG@10 | Test Recall@10 | Test NDCG@10 |
+|---|---:|---:|---:|---:|
+| **SASRec** | **0.064839** | **0.033872** | **0.051245** | **0.026014** |
+| gSASRec | 0.016769 | 0.008701 | 0.011626 | 0.006171 |
+| gSASRec + text | 0.017037 | 0.008330 | 0.012118 | 0.005911 |
+| gSASRec + text + ratings | 0.018692 | 0.008792 | 0.013862 | 0.006455 |
+| gSASRec uniform control — sampling experiment | 0.016813 | 0.008715 | 0.011626 | 0.006171 |
+| gSASRec + fixed semantic mixture | 0.013102 | 0.006723 | 0.010419 | 0.005388 |
+| gSASRec + curriculum sampling | 0.013683 | 0.007072 | 0.010508 | 0.005400 |
+| gSASRec + confidence-adaptive sampling | 0.016590 | 0.008377 | 0.011716 | 0.006122 |
+
+The uniform control has one additional validation hit relative to the original gSASRec run; its test scores match to the displayed precision. The cause of the validation difference remains unresolved.
+
+The chart compares primary test NDCG@10. SASRec is the family winner.
+
+```mermaid
+xychart-beta
+    title "SASRec family — test NDCG@10"
+    x-axis ["SASRec ★", "gSASRec", "+ text", "+ text/ratings", "Uniform", "Fixed", "Curriculum", "Confidence"]
+    y-axis "NDCG@10" 0 --> 0.03
+    bar [0.026014, 0.006171, 0.005911, 0.006455, 0.006171, 0.005388, 0.005400, 0.006122]
+```
+
+### Lecture benchmarks
+
+| Model | Val Recall@10 | Val NDCG@10 | Test Recall@10 | Test NDCG@10 |
+|---|---:|---:|---:|---:|
+| Popularity | 0.016322 | 0.007941 | 0.011403 | 0.005416 |
+| Item-based CF — Jaccard | 0.072218 | 0.042517 | 0.056611 | **0.032962** |
+| BPR matrix factorization | 0.037294 | 0.019380 | 0.024192 | 0.011652 |
+| FPMC | **0.085990** | **0.050733** | **0.058445** | 0.032432 |
+| Factorization machine + text + ratings | 0.037070 | 0.018057 | 0.027411 | 0.013375 |
+
+The chart compares primary test NDCG@10. Jaccard CF is the family winner.
+
+```mermaid
+xychart-beta
+    title "Lecture benchmarks — test NDCG@10"
+    x-axis ["Popularity", "Jaccard CF ★", "BPR", "FPMC", "FM + features"]
+    y-axis "NDCG@10" 0 --> 0.035
+    bar [0.005416, 0.032962, 0.011652, 0.032432, 0.013375]
+```
+
+**Overall, Jaccard CF has the highest test NDCG@10 (0.032962), and FPMC has the highest test Recall@10 (0.058445).** Product co-occurrence and simple transitions may suit these short histories, but this explanation needs further analysis. The gSASRec implementations may be falling behind because of backbone, initialization, negative-sampling, and optimization choices. SASRec and gSASRec also use different dimensions, history limits, batch sizes, and stopping budgets. These results compare current configurations; additional seeds and matched-backbone experiments are needed to assess consistency and explain the gap.
+
+### Secondary test results — 8,003 users without boundary ties
+
+| Model | Recall@10 | NDCG@10 |
+|---|---:|---:|
+| Popularity | 0.009371 | 0.004578 |
+| Item-based CF — Jaccard | 0.033612 | 0.017600 |
+| BPR matrix factorization | 0.017119 | 0.008150 |
+| FPMC | 0.037611 | 0.019254 |
+| Factorization machine + text + ratings | 0.023241 | 0.011256 |
+| SASRec | **0.037986** | **0.019449** |
+| gSASRec | 0.008747 | 0.003943 |
+| gSASRec + text | 0.009871 | 0.004608 |
+| gSASRec + text + ratings | 0.010121 | 0.004737 |
+| gSASRec uniform control | 0.008747 | 0.003943 |
+| gSASRec + fixed semantic mixture | 0.008872 | 0.005465 |
+| gSASRec + curriculum sampling | 0.008747 | 0.005183 |
+| gSASRec + confidence-adaptive sampling | 0.008622 | 0.003946 |
+
+Score sources include [SASRec results](sasrec/results/seed42.json), [sampling results](gsasrec_adaptive/results/comparison.json), [course benchmark results](course_baselines/results/seed42/results.json), and saved [FPMC](runs/fpmc/test_results.txt) and [FM](runs/factorization_machine/test_results.txt) test outputs. FPMC/FM validation values and the original feature-model results were reported from the local runs.
+
+## Data and preprocessing
+
+The shared data contains 198,502 reviews, 22,363 users, and 12,101 products. The audit found no invalid required fields, duplicate rows, or repeated user–product pairs. Metadata covers every reviewed product. [Dataset source](https://cseweb.ucsd.edu/~jmcauley/datasets/amazon/links.html)
+
+- `inspect_data.py` audits reviews, metadata coverage, duplicates, and timestamp ties.
+- `preprocess.py` sorts each user's reviews by timestamp, retaining raw-file order for ties. It holds out the second-to-last review for validation and the last for test, producing 153,776 train, 22,363 validation, and 22,363 test reviews.
+- `build_item_embeddings.py` encodes product titles and descriptions using MiniLM. The normalized embedding matrix has shape `(12102, 384)`, indexed by item ID. Row 0 is padding; seven products without text have zero vectors and `has_text=False`.
+- Validation uses training history. Test query histories add the validation interaction, including its rating for rating-aware models. BPR's learned user factors stay fitted to training data; the validation item is added to its filtering.
+- All 51 training-unseen validation targets and 138 training-unseen test targets are retained. Timestamp ties cross at least one split boundary for 14,360 users. The true ordering of those tied reviews is unknown.
+
+Use the same saved splits, mappings, embeddings, and observed-item filtering for every experiment. See [PROJECT_PLAN.md](PROJECT_PLAN.md) and [lecture slides](slides/).
+
+## How to run
+
+Run commands from the repository root. Activate your existing environment, or create one:
 
 ```sh
-cat data/beauty_5core_bundle_parts/part-aa data/beauty_5core_bundle_parts/part-ab | tar -xzf -
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-lock.txt
+python -m pip install -r course_baselines/requirements.txt
+
+cat data/beauty_5core_bundle_parts/part-aa data/beauty_5core_bundle_parts/part-ab | tar -xzf -
 ```
 
-The archive contains the raw downloads under `data/raw/` and the shared split and embeddings under `data/processed/beauty_5core/`. Use the extracted split for all experiments. `manifest.json` records the raw review and split-file checksums.
+The root lock records the original Mac environment. The archive restores raw data and the prepared split/embeddings. Extract into a fresh checkout or preserve existing local data first. Verify split hashes against `data/processed/beauty_5core/manifest.json`.
 
-## How we prepared the data
-
-1. We downloaded the 2014 Amazon Beauty 5-core reviews and product metadata. `inspect_data.py` audited required fields, duplicates, timestamp ties, and metadata coverage. All 198,502 reviews passed the field checks, and every reviewed product had a metadata record. [Dataset source](https://cseweb.ucsd.edu/~jmcauley/datasets/amazon/links.html)
-2. `preprocess.py` sorted each user's reviews by timestamp, preserving raw-file order when timestamps tied, as in SASRec's preprocessing. It held out the second-to-last review for validation and the last for test. All 22,363 users are included, with 153,776 training, 22,363 validation, and 22,363 test reviews. The script also saved user and item ID mappings and flagged ties at either split boundary. [SASRec preprocessing](https://github.com/kang205/SASRec/blob/master/data/DataProcessing.py)
-3. `build_item_embeddings.py` joined product titles and descriptions to the 12,101 item IDs by ASIN. It generated normalized, 384-dimensional MiniLM embeddings for 12,094 products. In `item_text_embeddings.npz`, row number equals `item_id`, row 0 is padding, and the seven products without text have zero vectors and `has_text=False`.
-
-## Four implementation tasks
-
-| Task | Owner |
-|---|---|
-| [SASRec](https://arxiv.org/abs/1808.09781) | Vanshik |
-| [gSASRec](https://arxiv.org/abs/2308.07192) | Hrithik |
-| gSASRec with product text and historical numerical features | Hrithik |
-| gSASRec with adaptive semantic negative sampling | Vanshik |
-
-Both teammates use the same split, candidate catalog, and evaluator. See [PROJECT_PLAN.md](PROJECT_PLAN.md) for the experiment protocol.
-
-## Lecture benchmark tasks
-
-| Model | Owner | Lecture slides |
-|---|---|---|
-| Item-based collaborative filtering (Jaccard or cosine) | Vanshik | [Recommendation](slides/recommendation.pdf) |
-| BPR matrix factorization | Vanshik | [Recommendation](slides/recommendation.pdf) |
-| Factorizing Personalized Markov Chains (FPMC) | Hrithik | [Temporal](slides/temporal.pdf) |
-| Factorization machine with text and historical rating features | Hrithik | [Content and structure](slides/content%20and%20structure.pdf) |
-
-All four benchmarks use the shared split and full-catalog Recall@10 and NDCG@10 protocol. The factorization machine uses product text and history-available rating features as a feature adaptation of the lecture model. Select settings on validation.
-
-The seven uploaded lecture PDFs are available in [slides/](slides/).
-
-## Results from seed 42
-
-These experiments ran locally on Mac. The gSASRec experiments used a maximum of 50 epochs and early stopping after five epochs without better validation NDCG@10. SASRec used its reference defaults (maximum 201 epochs, patience 20), stopped at epoch 98, and selected epoch 78. The best validation checkpoint was evaluated on test. Evaluation ranks the full catalog and filters previously observed products. Test inputs include the validation interaction and its historical rating when applicable.
-
-### All 22,363 users
-
-| Model | Best epoch | Validation Recall@10 | Validation NDCG@10 | Test Recall@10 | Test NDCG@10 |
-|---|---:|---:|---:|---:|---:|
-| SASRec | 78 | 0.064839 | 0.033872 | 0.051245 | 0.026014 |
-| gSASRec | 15 | 0.016769 | 0.008701 | 0.011626 | 0.006171 |
-| gSASRec + text | 17 | 0.017037 | 0.008330 | 0.012118 | 0.005911 |
-| gSASRec + text + ratings | 17 | 0.018692 | 0.008792 | 0.013862 | 0.006455 |
-
-### 8,003 users without ties at either split boundary
-
-| Model | Validation Recall@10 | Validation NDCG@10 | Test Recall@10 | Test NDCG@10 |
-|---|---:|---:|---:|---:|
-| SASRec | 0.045733 | 0.024203 | 0.037986 | 0.019449 |
-| gSASRec | 0.010621 | 0.005132 | 0.008747 | 0.003943 |
-| gSASRec + text | 0.011121 | 0.005424 | 0.009871 | 0.004608 |
-| gSASRec + text + ratings | 0.011496 | 0.005574 | 0.010121 | 0.004737 |
-
-The feature models add projected, frozen product text vectors to history inputs. The rating version also adds trainable embeddings for historical star ratings. Text plus ratings improved all-user test Recall@10 by 19.2% and NDCG@10 by 4.6% relative to gSASRec. Text alone improved recall but reduced all-user NDCG. These are single-seed results, and consistency across seeds remains to be measured.
-
-The implementation uses an adapted PyTorch Transformer backbone with uniform negative sampling and gBCE. SASRec is implemented under `sasrec/`, with the full seed-42 results recorded in [sasrec/results/seed42.json](sasrec/results/seed42.json). Adaptive semantic sampling results are documented in `gsasrec_adaptive/README.md`. Next, consolidate the team experiments and run additional seeds using fixed settings. SASRec and gSASRec use different backbone and training settings; their comparison is not a controlled loss-only ablation.
-
-## SASRec reproduction (Vanshik)
-
-The `sasrec/` package is a PyTorch port of Kang and McAuley's
-[Self-Attentive Sequential Recommendation](https://arxiv.org/abs/1808.09781).
-Implementation details follow the [authors' original TensorFlow code](https://github.com/kang205/SASRec/tree/e3738967fddab206d6eeb4fda433e7a7034dd8b1),
-reference commit `e3738967fddab206d6eeb4fda433e7a7034dd8b1`.
-It does not subclass or reuse the adapted gSASRec backbone.
-The upstream license is retained in `sasrec/LICENSE-SASRec.txt`; the original
-attention module credits Kyubyong Park's Transformer implementation (June 2017).
-
-### Isolated environment
-
-From the repository root, use uv-managed Python rather than Conda:
+### SASRec
 
 ```sh
-uv python install 3.12
-uv venv --managed-python --python 3.12 .venv
-uv pip install --python .venv/bin/python -r sasrec/requirements-lock.txt
+python -m sasrec.train --device cpu --seed 42 --run-dir runs/sasrec/reproduce_seed42
+python -m sasrec.evaluate --checkpoint runs/sasrec/reproduce_seed42/best.pt --split validation
+python -m sasrec.evaluate --checkpoint runs/sasrec/reproduce_seed42/best.pt --split test
 ```
 
-Restore the existing data archive using the command in Get started if it has
-not already been extracted. Do not rerun `preprocess.py` or
-`build_item_embeddings.py`. Training and evaluation verify all six prepared
-split/mapping/tie CSV checksums against `manifest.json`; evaluation also checks
-that the checkpoint was trained with the same manifest.
-
-### Model and training fidelity
-
-- Fixed-length, left-padded histories; zero is padding, newest item is last.
-- One learned item table shared by sequence inputs and prediction. Input item
-  vectors are scaled by the square root of the hidden dimension; learned
-  position vectors are added before dropout.
-- Explicit causal scaled dot-product attention. Following the reference code,
-  queries use normalized states, keys/values use unnormalized states, and the
-  attention residual adds normalized queries. There is no output projection.
-- Two pointwise dense layers, ReLU, dropout after both layers, and a residual
-  from the normalized feed-forward input. Padding is masked after each block,
-  followed by final layer normalization. Layer normalization uses epsilon 1e-8.
-- One uniform negative per valid next-item target, excluding every item in that
-  user's complete training history. Users are sampled with replacement and
-  each epoch has floor(training users / batch size) full batches. Held-out
-  item identities are not supplied to the sampler.
-- Positive plus negative binary cross-entropy, averaged over valid targets.
-  Stable softplus replaces the reference's log-sigmoid arithmetic. Optional
-  embedding L2 uses the TensorFlow half-squared-norm convention; padding row
-  zero is fixed to zero. The default L2 coefficient is zero.
-- Glorot-uniform embedding/projection initialization, zero linear biases, Adam
-  with learning rate 0.001, betas (0.9, 0.98), and epsilon 1e-8.
-- Beauty defaults: length 50, hidden dimension 50, two blocks, one attention
-  head, dropout 0.5, batch size 128; maximum 201 epochs and patience 20.
-
-SASRec trains item-ID and position embeddings. It does not load or regenerate
-product title/description embeddings. The supplied MiniLM vectors remain
-available unchanged for the separate adaptive sampling experiment.
-
-### Evaluation and limits of reproduction
-
-The model and training method follow the original SASRec reference. The
-experiment uses this team's fixed Beauty 2014 5-core split and full-catalog
-evaluation. The paper's Beauty dataset has different counts and its metrics
-rank one target against 100 sampled negatives, so its numerical results are
-not directly comparable. We do not claim to reproduce the paper's metric values.
-
-The SASRec evaluator only adapts left-padded model inputs; it reuses
-`gsasrec.evaluate.rank_targets` and `metrics_at_10` unchanged. It scores all
-12,101 products, filters the full observed history (including items outside the
-truncated input), and resolves tied scores by smaller item ID. Validation uses
-training history; test adds the validation interaction. Reports include all
-users, users without boundary ties, and target counts unseen in training.
-Unlike the original script's periodic evaluation of both held-out sets, this
-trainer evaluates validation each epoch and selects the best NDCG@10 checkpoint;
-test evaluation is a separate explicit command.
-
-This is a semantic PyTorch port, not a bitwise TensorFlow reproduction: RNG
-streams, framework kernels, stable BCE arithmetic, and Adam epsilon placement
-can differ. The sampler is synchronous for reproducibility rather than using
-three asynchronous workers. Tests compare deterministic forward operations
-against an independent NumPy transcription; TensorFlow parity has not been run.
-
-### Commands and artifacts
+A published checkpoint can also be evaluated directly:
 
 ```sh
-.venv/bin/python -m unittest discover -s tests -v
-
-# Small integration check; artifacts are explicitly marked smoke_run=true.
-.venv/bin/python -m sasrec.train --epochs 2 --max-batches 2 --max-eval-users 256 --run-dir runs/sasrec/smoke
-
-# Initial full-validation baseline, using the defaults above.
-.venv/bin/python -m sasrec.train --device cpu --run-dir runs/sasrec/seed42
-
-# Re-evaluate the selected checkpoint on validation.
-.venv/bin/python -m sasrec.evaluate --checkpoint runs/sasrec/seed42/best.pt --split validation --output runs/sasrec/seed42/validation.json
-
-# Only after configuration selection is complete:
-.venv/bin/python -m sasrec.evaluate --checkpoint runs/sasrec/seed42/best.pt --split test --output runs/sasrec/seed42/test.json
+python -m sasrec.evaluate --checkpoint sasrec/results/seed42_best.pt --split test
 ```
 
-`--device mps` is supported on Apple Silicon; `cuda` is supported when available.
-CPU is the tested reference device for this port. Different devices need not
-produce identical results. Run directories must be new to prevent overwrites.
-Each directory contains `config.json` (arguments, versions, parameter count,
-reference commit and split fingerprint), `metrics.jsonl` (validation metrics and
-training/evaluation times), `best.pt`, and `summary.json`. Run artifacts are
-ignored by Git. Smoke metrics must not be presented as final experiment results.
-
-The adaptive sampling extension is implemented in `gsasrec_adaptive/`.
-
-### Saved baseline artifacts
-
-The completed seed-42 baseline is included in this branch:
-
-- `sasrec/results/seed42.json`: configuration, versions, validation/test results,
-  split fingerprint, checkpoint checksum, and runtime.
-- `sasrec/results/seed42_best.pt`: selected epoch-78 checkpoint (about 2.5 MB).
-- `sasrec/results/seed42_metrics.jsonl`: all 98 epoch records.
-
-Re-evaluate the saved baseline after restoring the existing shared data:
+### gSASRec and feature extensions
 
 ```sh
-.venv/bin/python -m sasrec.evaluate --checkpoint sasrec/results/seed42_best.pt --split validation
-.venv/bin/python -m sasrec.evaluate --checkpoint sasrec/results/seed42_best.pt --split test
+python -m gsasrec.train --epochs 50 --patience 5 --seed 42 --checkpoint runs/gsasrec/best_50ep.pt
+python -m gsasrec.evaluate --checkpoint runs/gsasrec/best_50ep.pt
+python -m gsasrec.test --checkpoint runs/gsasrec/best_50ep.pt
+
+python -m gsasrec.train --epochs 50 --patience 5 --seed 42 --text-embeddings data/processed/beauty_5core/item_text_embeddings.npz --checkpoint runs/gsasrec_text/best_50ep.pt
+python -m gsasrec.evaluate --checkpoint runs/gsasrec_text/best_50ep.pt --text-embeddings data/processed/beauty_5core/item_text_embeddings.npz
+python -m gsasrec.test --checkpoint runs/gsasrec_text/best_50ep.pt --text-embeddings data/processed/beauty_5core/item_text_embeddings.npz
+
+python -m gsasrec_text_rating.train --epochs 50 --patience 5 --seed 42 --checkpoint runs/gsasrec_text_rating/best_50ep.pt
+python -m gsasrec_text_rating.evaluate --checkpoint runs/gsasrec_text_rating/best_50ep.pt --text-embeddings data/processed/beauty_5core/item_text_embeddings.npz
+python -m gsasrec.test --checkpoint runs/gsasrec_text_rating/best_50ep.pt --text-embeddings data/processed/beauty_5core/item_text_embeddings.npz
 ```
 
-The original `runs/` directory and the environment remain ignored. Only the
-selected reportable checkpoint and epoch log are retained here; smoke artifacts
-are excluded. See PROJECT_PLAN.md for the comparison audit and proposed sampling
-experiment. Adaptive sampling is complete; see the report below.
+### Semantic negative sampling
 
-## Isolated negative-sampling experiments
+Each run directory must be new. The loop runs all four sampling modes and evaluates each selected checkpoint.
 
-On `vanshik-adaptive-sampling`, Hrithik's files were copied into
-`gsasrec_adaptive/` and the original `gsasrec/` files remain unchanged.
-The uniform control and a fixed semantic mixture have completed full seed-42
-validation runs. The fixed mixture was worse on the primary all-user metric;
-there is no adaptive improvement claim. Both epoch-curriculum and model-confidence adaptive rules are implemented,
-fully trained, and test-evaluated. Uniform retains the best primary NDCG@10;
-confidence sampling gives a small recall/NDCG tradeoff, with no overall
-improvement claim. Results currently use one seed. See
-[the implementation and experiment report](gsasrec_adaptive/README.md).
+```sh
+for mode in uniform fixed curriculum confidence; do
+  python -m gsasrec_adaptive.experiment --mode "$mode" --seed 42 --run-dir "runs/adaptive/reproduce_${mode}_seed42" &&
+  python -m gsasrec_adaptive.evaluate_run --checkpoint "runs/adaptive/reproduce_${mode}_seed42/best.pt" --split validation &&
+  python -m gsasrec_adaptive.evaluate_run --checkpoint "runs/adaptive/reproduce_${mode}_seed42/best.pt" --split test || break
+done
+```
 
-## Completed lecture baselines (Vanshik)
+Saved checkpoints are under `gsasrec_adaptive/results/checkpoints/`. For example:
 
-The independent item-CF and BPR implementations are in `course_baselines/` on
-`vanshik-course-baselines`, based on `vanshik` with Hrithik's `main` lecture
-updates merged into this new branch only. Settings/checkpoints were selected
-on validation before test evaluation. Full seed-42 results:
+```sh
+python -m gsasrec_adaptive.evaluate_run --checkpoint gsasrec_adaptive/results/checkpoints/confidence_seed42.pt --split test
+```
 
-| Model | Validation Recall@10 | Validation NDCG@10 | Test Recall@10 | Test NDCG@10 |
-|---|---:|---:|---:|---:|
-| Popularity sanity check | 0.016322 | 0.007941 | 0.011403 | 0.005416 |
-| Item-CF (Jaccard) | 0.072218 | 0.042517 | 0.056611 | 0.032962 |
-| BPR-MF (64 factors) | 0.037294 | 0.019380 | 0.024192 | 0.011652 |
+### Popularity, item-based CF, and BPR
 
-Selected settings: Jaccard item similarities; BPR-MF with 64 factors, L2 0.001,
-epoch 19. The shared split, candidate catalog, filtering, and metric functions
-are unchanged. Text embeddings are not used by either baseline. Full code,
-objectives, lecture references, limitations, checkpoints, logs, and reproduction
-commands are in [the baseline report](course_baselines/README.md).
+This command fits popularity and CF, runs the BPR configuration grid, selects on validation, and evaluates the selected models on test. Use a new run directory.
 
-The sampling work is complete on the separate
-[`vanshik-adaptive-sampling`](https://github.com/hrithikM86/CSE258-assignment2/tree/vanshik-adaptive-sampling)
-branch. This baseline branch intentionally does not copy or modify that work.
+```sh
+python -m course_baselines.run --run-dir runs/course_baselines/reproduce_seed42 --seed 42
+```
+
+Re-evaluate the published CF and BPR checkpoints directly:
+
+```sh
+python -m course_baselines.evaluate --model item_cf --checkpoint course_baselines/results/seed42/item_cf.npz --split test
+python -m course_baselines.evaluate --model bpr --checkpoint course_baselines/results/seed42/bpr.pt --split test
+```
+
+Keep the CF checkpoint's JSON sidecar beside its NPZ file.
+
+### FPMC and feature-aware factorization machine
+
+```sh
+python -m fpmc.train --epochs 50 --patience 5 --seed 42 --checkpoint runs/fpmc/best_50ep.pt
+python -m fpmc.evaluate --checkpoint runs/fpmc/best_50ep.pt
+python test_benchmarks.py --model fpmc --checkpoint runs/fpmc/best_50ep.pt
+
+python -m factorization_machine.train --epochs 50 --patience 5 --seed 42 --checkpoint runs/factorization_machine/best_50ep.pt
+python -m factorization_machine.evaluate --checkpoint runs/factorization_machine/best_50ep.pt
+python test_benchmarks.py --model factorization_machine --checkpoint runs/factorization_machine/best_50ep.pt
+```
+
+The FM uses chronological prefixes during training and the available query history during evaluation. Its optimized evaluator precomputes candidate terms and scores with matrix operations.
+
+For new experiments, select settings and checkpoints on validation before invoking test commands. Several trainers overwrite their checkpoint path, so choose fresh paths to preserve earlier runs. Frozen text embeddings must match the item mapping used during training. Trained outputs stay in ignored run directories unless explicitly committed.
