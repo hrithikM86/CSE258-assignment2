@@ -1,0 +1,14 @@
+{
+  "split": "test",
+  "epoch": 66,
+  "all_users": {
+    "users": 22363,
+    "recall_at_10": 0.050753476724947455,
+    "ndcg_at_10": 0.02524856039237959
+  },
+  "without_boundary_ties": {
+    "users": 8003,
+    "recall_at_10": 0.036236411345745345,
+    "ndcg_at_10": 0.017391594406135163
+  }
+}

@@ -1,0 +1,338 @@
+[
+  {
+    "model": "SASRec (1 negative, BCE)",
+    "mode": "sasrec",
+    "best_epoch": 66,
+    "validation": {
+      "epoch": 66,
+      "loss": 0.4516403892741208,
+      "seconds": 3.365954208013136,
+      "sampling": null,
+      "all_users": {
+        "users": 22363,
+        "recall_at_10": 0.06828243080087645,
+        "ndcg_at_10": 0.03527576429660581
+      },
+      "without_boundary_ties": {
+        "users": 8003,
+        "recall_at_10": 0.04435836561289516,
+        "ndcg_at_10": 0.02277612831271907
+      }
+    },
+    "test": {
+      "split": "test",
+      "epoch": 66,
+      "all_users": {
+        "users": 22363,
+        "recall_at_10": 0.050753476724947455,
+        "ndcg_at_10": 0.02524856039237959
+      },
+      "without_boundary_ties": {
+        "users": 8003,
+        "recall_at_10": 0.036236411345745345,
+        "ndcg_at_10": 0.017391594406135163
+      }
+    },
+    "smoke_run": false
+  },
+  {
+    "model": "SASRec (32 negatives, BCE)",
+    "mode": "bce32",
+    "best_epoch": 66,
+    "validation": {
+      "epoch": 66,
+      "loss": 2.0670519161468177,
+      "seconds": 3.6217472500284202,
+      "sampling": null,
+      "all_users": {
+        "users": 22363,
+        "recall_at_10": 0.09967356794705541,
+        "ndcg_at_10": 0.055917438251177176
+      },
+      "without_boundary_ties": {
+        "users": 8003,
+        "recall_at_10": 0.07047357241034612,
+        "ndcg_at_10": 0.03683151662479036
+      }
+    },
+    "test": {
+      "split": "test",
+      "epoch": 66,
+      "all_users": {
+        "users": 22363,
+        "recall_at_10": 0.07673389080177079,
+        "ndcg_at_10": 0.0425223496455264
+      },
+      "without_boundary_ties": {
+        "users": 8003,
+        "recall_at_10": 0.05647882044233413,
+        "ndcg_at_10": 0.031103659393913925
+      }
+    },
+    "smoke_run": false
+  },
+  {
+    "model": "gSASRec",
+    "mode": "baseline",
+    "best_epoch": 64,
+    "validation": {
+      "epoch": 64,
+      "loss": 1.3084481898081763,
+      "seconds": 3.647077583009377,
+      "sampling": null,
+      "all_users": {
+        "users": 22363,
+        "recall_at_10": 0.10454769038143362,
+        "ndcg_at_10": 0.058471099437360834
+      },
+      "without_boundary_ties": {
+        "users": 8003,
+        "recall_at_10": 0.07647132325377984,
+        "ndcg_at_10": 0.04018048335281017
+      }
+    },
+    "test": {
+      "split": "test",
+      "epoch": 64,
+      "all_users": {
+        "users": 22363,
+        "recall_at_10": 0.07950632741582078,
+        "ndcg_at_10": 0.042349507230809685
+      },
+      "without_boundary_ties": {
+        "users": 8003,
+        "recall_at_10": 0.05860302386605023,
+        "ndcg_at_10": 0.03052672480804494
+      }
+    },
+    "smoke_run": false
+  },
+  {
+    "model": "gSASRec + text",
+    "mode": "text",
+    "best_epoch": 99,
+    "validation": {
+      "epoch": 99,
+      "loss": 1.1775983814641469,
+      "seconds": 3.984548292006366,
+      "sampling": null,
+      "all_users": {
+        "users": 22363,
+        "recall_at_10": 0.10830389482627555,
+        "ndcg_at_10": 0.060914142876842055
+      },
+      "without_boundary_ties": {
+        "users": 8003,
+        "recall_at_10": 0.07784580782206672,
+        "ndcg_at_10": 0.041640002121460025
+      }
+    },
+    "test": {
+      "split": "test",
+      "epoch": 99,
+      "all_users": {
+        "users": 22363,
+        "recall_at_10": 0.08259178106694093,
+        "ndcg_at_10": 0.04444682689045661
+      },
+      "without_boundary_ties": {
+        "users": 8003,
+        "recall_at_10": 0.058478070723478694,
+        "ndcg_at_10": 0.029895389507917577
+      }
+    },
+    "smoke_run": false
+  },
+  {
+    "model": "gSASRec + text + ratings",
+    "mode": "text_rating",
+    "best_epoch": 93,
+    "validation": {
+      "epoch": 93,
+      "loss": 1.174115964358808,
+      "seconds": 3.992613749986049,
+      "sampling": null,
+      "all_users": {
+        "users": 22363,
+        "recall_at_10": 0.10655994276259893,
+        "ndcg_at_10": 0.06082746120981744
+      },
+      "without_boundary_ties": {
+        "users": 8003,
+        "recall_at_10": 0.0763463701112083,
+        "ndcg_at_10": 0.04099142575972367
+      }
+    },
+    "test": {
+      "split": "test",
+      "epoch": 93,
+      "all_users": {
+        "users": 22363,
+        "recall_at_10": 0.08393328265438448,
+        "ndcg_at_10": 0.045469366592934546
+      },
+      "without_boundary_ties": {
+        "users": 8003,
+        "recall_at_10": 0.06347619642634013,
+        "ndcg_at_10": 0.03273278761835458
+      }
+    },
+    "smoke_run": false
+  },
+  {
+    "model": "gSASRec uniform control (same baseline run)",
+    "mode": "uniform_alias",
+    "best_epoch": 64,
+    "validation": {
+      "epoch": 64,
+      "loss": 1.3084481898081763,
+      "seconds": 3.647077583009377,
+      "sampling": null,
+      "all_users": {
+        "users": 22363,
+        "recall_at_10": 0.10454769038143362,
+        "ndcg_at_10": 0.058471099437360834
+      },
+      "without_boundary_ties": {
+        "users": 8003,
+        "recall_at_10": 0.07647132325377984,
+        "ndcg_at_10": 0.04018048335281017
+      }
+    },
+    "test": {
+      "split": "test",
+      "epoch": 64,
+      "all_users": {
+        "users": 22363,
+        "recall_at_10": 0.07950632741582078,
+        "ndcg_at_10": 0.042349507230809685
+      },
+      "without_boundary_ties": {
+        "users": 8003,
+        "recall_at_10": 0.05860302386605023,
+        "ndcg_at_10": 0.03052672480804494
+      }
+    },
+    "smoke_run": false
+  },
+  {
+    "model": "gSASRec + fixed semantic mixture",
+    "mode": "fixed",
+    "best_epoch": 79,
+    "validation": {
+      "epoch": 79,
+      "loss": 1.4701225829754077,
+      "seconds": 4.3473733750288375,
+      "sampling": {
+        "requested_semantic": 2022992,
+        "actual_semantic": 2021648,
+        "fallback": 1344
+      },
+      "all_users": {
+        "users": 22363,
+        "recall_at_10": 0.06783526360506194,
+        "ndcg_at_10": 0.038766239129167
+      },
+      "without_boundary_ties": {
+        "users": 8003,
+        "recall_at_10": 0.05422966387604648,
+        "ndcg_at_10": 0.02888027200440811
+      }
+    },
+    "test": {
+      "split": "test",
+      "epoch": 79,
+      "all_users": {
+        "users": 22363,
+        "recall_at_10": 0.05647721683137325,
+        "ndcg_at_10": 0.03250200437565298
+      },
+      "without_boundary_ties": {
+        "users": 8003,
+        "recall_at_10": 0.04810695989004123,
+        "ndcg_at_10": 0.02515803875020424
+      }
+    },
+    "smoke_run": false
+  },
+  {
+    "model": "gSASRec + curriculum sampling",
+    "mode": "curriculum",
+    "best_epoch": 53,
+    "validation": {
+      "epoch": 53,
+      "loss": 1.587181555260928,
+      "seconds": 4.31086641701404,
+      "sampling": {
+        "requested_semantic": 2029648,
+        "actual_semantic": 2028592,
+        "fallback": 1056
+      },
+      "all_users": {
+        "users": 22363,
+        "recall_at_10": 0.06913204847292402,
+        "ndcg_at_10": 0.03873772937454118
+      },
+      "without_boundary_ties": {
+        "users": 8003,
+        "recall_at_10": 0.05635386729976259,
+        "ndcg_at_10": 0.02814374584325033
+      }
+    },
+    "test": {
+      "split": "test",
+      "epoch": 53,
+      "all_users": {
+        "users": 22363,
+        "recall_at_10": 0.05665608370969906,
+        "ndcg_at_10": 0.032437957546709625
+      },
+      "without_boundary_ties": {
+        "users": 8003,
+        "recall_at_10": 0.044733225040609774,
+        "ndcg_at_10": 0.02256116139187526
+      }
+    },
+    "smoke_run": false
+  },
+  {
+    "model": "gSASRec + confidence-adaptive sampling",
+    "mode": "confidence",
+    "best_epoch": 66,
+    "validation": {
+      "epoch": 66,
+      "loss": 1.487668931667549,
+      "seconds": 4.16006316698622,
+      "sampling": {
+        "requested_semantic": 786829,
+        "actual_semantic": 786176,
+        "fallback": 653
+      },
+      "all_users": {
+        "users": 22363,
+        "recall_at_10": 0.08509591736350221,
+        "ndcg_at_10": 0.049357069676792605
+      },
+      "without_boundary_ties": {
+        "users": 8003,
+        "recall_at_10": 0.06072722728976634,
+        "ndcg_at_10": 0.032676142170343474
+      }
+    },
+    "test": {
+      "split": "test",
+      "epoch": 66,
+      "all_users": {
+        "users": 22363,
+        "recall_at_10": 0.06819299736171354,
+        "ndcg_at_10": 0.03913026026287819
+      },
+      "without_boundary_ties": {
+        "users": 8003,
+        "recall_at_10": 0.04935649131575659,
+        "ndcg_at_10": 0.02566276878561724
+      }
+    },
+    "smoke_run": false
+  }
+]

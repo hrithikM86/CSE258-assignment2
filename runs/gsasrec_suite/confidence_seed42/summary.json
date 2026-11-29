@@ -1,0 +1,8 @@
+{
+  "mode": "confidence",
+  "seed": 42,
+  "best_epoch": 66,
+  "stopped_epoch": 86,
+  "best_validation_ndcg_at_10": 0.049357069676792605,
+  "smoke_run": false
+}

@@ -1,0 +1,20 @@
+{
+  "epoch": 66,
+  "loss": 1.487668931667549,
+  "seconds": 4.16006316698622,
+  "sampling": {
+    "requested_semantic": 786829,
+    "actual_semantic": 786176,
+    "fallback": 653
+  },
+  "all_users": {
+    "users": 22363,
+    "recall_at_10": 0.08509591736350221,
+    "ndcg_at_10": 0.049357069676792605
+  },
+  "without_boundary_ties": {
+    "users": 8003,
+    "recall_at_10": 0.06072722728976634,
+    "ndcg_at_10": 0.032676142170343474
+  }
+}

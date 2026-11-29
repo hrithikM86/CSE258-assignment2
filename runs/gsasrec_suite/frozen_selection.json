@@ -1,0 +1,90 @@
+{
+  "sasrec": {
+    "summary": {
+      "mode": "sasrec",
+      "seed": 42,
+      "best_epoch": 66,
+      "stopped_epoch": 86,
+      "best_validation_ndcg_at_10": 0.03527576429660581,
+      "smoke_run": false
+    },
+    "checkpoint_sha256": "e7dfe0b2601dfab85238cedbe96e711538bb1fd89ed872ef23a28399825443ed"
+  },
+  "bce32": {
+    "summary": {
+      "mode": "bce32",
+      "seed": 42,
+      "best_epoch": 66,
+      "stopped_epoch": 86,
+      "best_validation_ndcg_at_10": 0.055917438251177176,
+      "smoke_run": false
+    },
+    "checkpoint_sha256": "fbe76749819877f78d96d5d3be27f51f881c33dd80c329e0d37cfbc11391689b"
+  },
+  "baseline": {
+    "summary": {
+      "mode": "baseline",
+      "seed": 42,
+      "best_epoch": 64,
+      "stopped_epoch": 84,
+      "best_validation_ndcg_at_10": 0.058471099437360834,
+      "smoke_run": false
+    },
+    "checkpoint_sha256": "2a74bea694c7c64b3c1e218c0de812f4af490155b335735bda67b16a5fbb7f82"
+  },
+  "text": {
+    "summary": {
+      "mode": "text",
+      "seed": 42,
+      "best_epoch": 99,
+      "stopped_epoch": 119,
+      "best_validation_ndcg_at_10": 0.060914142876842055,
+      "smoke_run": false
+    },
+    "checkpoint_sha256": "799b6c7fed6e6b157b1589271d278cb44393bf8dd5e52584abab6b7de2bc3d9f"
+  },
+  "text_rating": {
+    "summary": {
+      "mode": "text_rating",
+      "seed": 42,
+      "best_epoch": 93,
+      "stopped_epoch": 113,
+      "best_validation_ndcg_at_10": 0.06082746120981744,
+      "smoke_run": false
+    },
+    "checkpoint_sha256": "1fb5baf87c8ad4f738cf4d3f02fd7c2b561b6c508423afbb9fdf8935e57705d9"
+  },
+  "fixed": {
+    "summary": {
+      "mode": "fixed",
+      "seed": 42,
+      "best_epoch": 79,
+      "stopped_epoch": 99,
+      "best_validation_ndcg_at_10": 0.038766239129167,
+      "smoke_run": false
+    },
+    "checkpoint_sha256": "38930602f04ce664337534a3a08807a8e9d13d52e8125ee818bf02e33a02ed4d"
+  },
+  "curriculum": {
+    "summary": {
+      "mode": "curriculum",
+      "seed": 42,
+      "best_epoch": 53,
+      "stopped_epoch": 73,
+      "best_validation_ndcg_at_10": 0.03873772937454118,
+      "smoke_run": false
+    },
+    "checkpoint_sha256": "34316c1fe290f17949abd0c4f66db22e279c662faa613b95a5327ab2348fb055"
+  },
+  "confidence": {
+    "summary": {
+      "mode": "confidence",
+      "seed": 42,
+      "best_epoch": 66,
+      "stopped_epoch": 86,
+      "best_validation_ndcg_at_10": 0.049357069676792605,
+      "smoke_run": false
+    },
+    "checkpoint_sha256": "417e82038c0c78d3ab868b1387bb9a8b26b7b7b6466fdee4fa772ded392dfb27"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mode": "fixed",
+  "seed": 42,
+  "best_epoch": 79,
+  "stopped_epoch": 99,
+  "best_validation_ndcg_at_10": 0.038766239129167,
+  "smoke_run": false
+}

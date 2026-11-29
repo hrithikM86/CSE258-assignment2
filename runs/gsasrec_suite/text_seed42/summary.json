@@ -1,0 +1,8 @@
+{
+  "mode": "text",
+  "seed": 42,
+  "best_epoch": 99,
+  "stopped_epoch": 119,
+  "best_validation_ndcg_at_10": 0.060914142876842055,
+  "smoke_run": false
+}

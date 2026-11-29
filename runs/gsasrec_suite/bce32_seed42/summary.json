@@ -1,0 +1,8 @@
+{
+  "mode": "bce32",
+  "seed": 42,
+  "best_epoch": 66,
+  "stopped_epoch": 86,
+  "best_validation_ndcg_at_10": 0.055917438251177176,
+  "smoke_run": false
+}

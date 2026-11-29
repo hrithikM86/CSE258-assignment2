@@ -1,0 +1,37 @@
+{
+  "model_config": {
+    "num_items": 12101,
+    "max_length": 50,
+    "hidden_size": 50,
+    "num_blocks": 2,
+    "num_heads": 1,
+    "dropout": 0.5,
+    "feature_type": "text_rating"
+  },
+  "seed": 42,
+  "mode": "text_rating",
+  "negatives": 32,
+  "t": 0.5,
+  "epochs": 201,
+  "patience": 20,
+  "batch_size": 128,
+  "optimizer": "Adam",
+  "lr": 0.001,
+  "betas": [
+    0.9,
+    0.98
+  ],
+  "negative_eligibility": "exclude all user training positives; with replacement",
+  "loss_reduction": "sum candidates, mean valid positions",
+  "manifest_sha256": "3ce6f8ad6b089575c54e22d0f4a897638e579aafdc702438c50cbc4e807999f7",
+  "initial_state_sha256": "ea63e2ecf578186a931ec36811d14dca187227a0ef6bee5444dfb406d28359df",
+  "backbone_sha256": "34340495a2910d009a0389be4767014ebdac37f9f32ca0b5d446b4b60e1d604f",
+  "text_sha256": "e84bfe6408a1761e5ca0fed8c494a145a23bc959ae93e864465871c682c1fcd1",
+  "smoke_run": false,
+  "neighbor_cache": null,
+  "semantic_schedule": "top100; fraction0.5; warmup3; ramp10",
+  "versions": {
+    "torch": "2.15.0",
+    "numpy": "2.5.5"
+  }
+}
