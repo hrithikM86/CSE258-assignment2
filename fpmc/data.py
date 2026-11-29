@@ -3,7 +3,7 @@ from pathlib import Path
 
 import torch
 
-from gsasrec.data import load_training_data
+from shared.data import load_training_data
 
 
 ROOT = Path(__file__).resolve().parents[1]

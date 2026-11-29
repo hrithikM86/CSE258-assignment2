@@ -11,7 +11,7 @@ from factorization_machine.data import ROOT, SPLIT_DIR, load_fm_data
 from factorization_machine.evaluate import evaluate
 from factorization_machine.model import FactorizationMachine
 from fpmc.train import sample_negatives
-from gsasrec.evaluate import load_validation, metrics_at_10
+from shared.evaluation import load_validation, metrics_at_10
 
 
 def build_training_examples(histories, ratings, text_vectors, has_text):

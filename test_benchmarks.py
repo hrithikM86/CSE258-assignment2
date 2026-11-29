@@ -3,8 +3,8 @@ from pathlib import Path
 
 import torch
 
-from gsasrec.evaluate import SPLIT_DIR, load_validation, report
-from gsasrec.test import load_held_out
+from shared.evaluation import SPLIT_DIR, load_validation, report
+from shared.evaluation import load_held_out
 
 
 def main():

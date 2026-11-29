@@ -9,7 +9,7 @@ from factorization_machine.data import (
     load_fm_data,
 )
 from factorization_machine.model import FactorizationMachine
-from gsasrec.evaluate import load_validation, rank_targets, report
+from shared.evaluation import load_validation, rank_targets, report
 
 
 @torch.inference_mode()

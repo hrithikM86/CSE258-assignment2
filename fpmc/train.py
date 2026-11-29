@@ -11,7 +11,7 @@ from torch.nn import functional as F
 from fpmc.data import ROOT, SPLIT_DIR, load_fpmc_data
 from fpmc.evaluate import evaluate
 from fpmc.model import FPMC
-from gsasrec.evaluate import load_validation, metrics_at_10
+from shared.evaluation import load_validation, metrics_at_10
 
 
 def sample_negatives(user_ids, histories, num_items, rng):

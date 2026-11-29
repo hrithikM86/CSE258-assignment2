@@ -5,7 +5,7 @@ import torch
 
 from fpmc.data import SPLIT_DIR, load_fpmc_data
 from fpmc.model import FPMC
-from gsasrec.evaluate import load_validation, rank_targets, report
+from shared.evaluation import load_validation, rank_targets, report
 
 
 @torch.inference_mode()

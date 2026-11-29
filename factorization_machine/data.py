@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from gsasrec_text_rating.data import load_training_data_with_ratings
+from shared.data import load_training_data_with_ratings
 
 
 ROOT = Path(__file__).resolve().parents[1]

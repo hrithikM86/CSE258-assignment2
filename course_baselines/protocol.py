@@ -3,10 +3,10 @@ import csv
 from pathlib import Path
 import numpy as np
 import torch
-from gsasrec.data import load_training_data
-from gsasrec.evaluate import SPLIT_DIR, load_validation, rank_targets, metrics_at_10
-from gsasrec.test import load_held_out
-from sasrec.protocol import verify_split
+from shared.data import load_training_data
+from shared.evaluation import SPLIT_DIR, load_validation, rank_targets, metrics_at_10
+from shared.evaluation import load_held_out
+from shared.protocol import verify_split
 
 
 def load_data(split_dir=SPLIT_DIR, split="validation"):
