@@ -1,0 +1,45 @@
+{
+  "supplied_images": [
+    {
+      "filename": "fff631aa-f391-47e0-af4b-b8bf6814f65e.JPG",
+      "sha256": "947b121563d125f31259e8a5a779ca5da618f03fa70490a9852d50506e2bb54a"
+    },
+    {
+      "filename": "eebacb24-09f6-4195-b866-cb4297075bec.JPG",
+      "sha256": "507cf0c31df86f6349e270d82702412a0cfbc55c57e74928f09883f034cf8a07"
+    },
+    {
+      "filename": "e676869e-7b27-4ec5-9000-4a7d76522501.JPG",
+      "sha256": "f2a4d35c2fdfe7755fc737e75a19fec567fdaca6fa49f25efe46cb3390383f04"
+    },
+    {
+      "filename": "e5b68c83-31bf-430e-b6d8-745e4810df8c.JPG",
+      "sha256": "943a977412b7842b0c47c52e718b2376cc1ae4d3376181dececa782c5a1406d4"
+    },
+    {
+      "filename": "dfbb52b3-4452-46ac-aefd-1546b1d18cb8.JPG",
+      "sha256": "8e2b2a72db7a67a37ebdcd6f863fa46b3e3b203c4ce0fb1f3503352665c07ef2"
+    },
+    {
+      "filename": "d0b23ff4-905f-4b4f-b9b8-c7ee929528e0.JPG",
+      "sha256": "b922cc2bde72d982f728756a8152b2cb6df4ed4626a05cd23a86795518f48a86"
+    },
+    {
+      "filename": "af3404a6-bc66-44ea-a4d9-08745d071293.JPG",
+      "sha256": "6c83434998ac9e3b8dc2c5f40bcbe5f79df8b87acfc009402e58d20667233e17"
+    },
+    {
+      "filename": "2c03a00e-3d57-491d-8be8-bd7213c25b21.JPG",
+      "sha256": "3dc9e168f726eb5fa19d8423295b4a47b08208474faa4fdd42c762ad00a56570"
+    },
+    {
+      "filename": "0f728991-2e66-4251-9508-696c1df602e5.JPG",
+      "sha256": "137cebc69e29e60f172b5dc1589a18f1d2fa2ff2bfd019bf9e6c44b99ec145a8"
+    },
+    {
+      "filename": "0a9a5bb7-9547-41a1-bbf5-713c945b4b6b.JPG",
+      "sha256": "14bdf86e7c17336274cd3200733d03641d1aa132a26df111f888955d6e0fa40b"
+    }
+  ],
+  "coverage": "All ten read visually; requirement mapping is in REPORT.md under Lecture-image coverage. Source screenshots are not republished."
+}

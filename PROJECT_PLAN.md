@@ -25,3 +25,15 @@ All suite variants and lecture benchmarks have validation and test results. The 
 4. Prepare the final workbook and presentation with the complete development/test-inspection history and single-seed limitations.
 
 [Lecture slides](slides/) and [suite experiment guide](gsasrec_suite/README.md) provide the method references and exact settings.
+
+## Completed dataset EDA
+
+On `vanshik-eda`, seven coordinated figures, a written report, an executed
+notebook, offline HTML, vector exports, and aggregate CSVs now cover dataset
+EDA and feature/split justification. All ten supplied lecture screenshots were
+reviewed and mapped to a coverage checklist. Raw split replay, frozen text masks,
+checksums, tie cohorts, and plot totals were verified; no model or source data
+was modified. This is retrospective EDA with explicit leakage and chronology
+caveats, not new model tuning or causal inference. See [the report](eda/REPORT.md).
+Full model-level frequency analysis and multi-seed statistical confirmation
+remain separate work from these dataset-level plots.

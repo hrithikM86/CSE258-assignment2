@@ -139,3 +139,17 @@ python test_benchmarks.py --model factorization_machine --checkpoint runs/factor
 ```
 
 The FM uses chronological prefix features for training, and its evaluator precomputes candidate terms. Choose fresh checkpoint paths to preserve earlier local runs. For new experiments, freeze settings using validation before inspecting test results.
+
+## Dataset EDA and feature justification
+
+The completed retrospective EDA is on `vanshik-eda`: [findings and explanations](eda/REPORT.md),
+[executed notebook](eda/eda_report.ipynb), [offline HTML](eda/eda_report.html), and
+[seven-page figure PDF](eda/eda_figures.pdf). PNG/SVG/PDF exports and auditable
+aggregate tables cover histories, product popularity, ratings, catalog text,
+timestamp ties, calendar coverage, and the connection to existing feature ablations.
+
+The analysis replays the raw split exactly and verifies input hashes, vector
+masks, and aggregate totals. Training-derived feature discussion is separated
+from held-out descriptive audits and previously reported model results.
+It neither changes models/data nor claims that retrospective EDA preceded
+training. [Reproduction and verification instructions](eda/README.md).

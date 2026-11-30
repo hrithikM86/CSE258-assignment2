@@ -1,0 +1,44 @@
+[
+  {
+    "name": "01_user_histories",
+    "png": "figures/01_user_histories.png",
+    "pdf": "figures/01_user_histories.pdf",
+    "svg": "figures/01_user_histories.svg"
+  },
+  {
+    "name": "02_product_popularity",
+    "png": "figures/02_product_popularity.png",
+    "pdf": "figures/02_product_popularity.pdf",
+    "svg": "figures/02_product_popularity.svg"
+  },
+  {
+    "name": "03_ratings",
+    "png": "figures/03_ratings.png",
+    "pdf": "figures/03_ratings.pdf",
+    "svg": "figures/03_ratings.svg"
+  },
+  {
+    "name": "04_text_availability",
+    "png": "figures/04_text_availability.png",
+    "pdf": "figures/04_text_availability.pdf",
+    "svg": "figures/04_text_availability.svg"
+  },
+  {
+    "name": "05_timestamp_ties",
+    "png": "figures/05_timestamp_ties.png",
+    "pdf": "figures/05_timestamp_ties.pdf",
+    "svg": "figures/05_timestamp_ties.svg"
+  },
+  {
+    "name": "06_calendar_and_split",
+    "png": "figures/06_calendar_and_split.png",
+    "pdf": "figures/06_calendar_and_split.pdf",
+    "svg": "figures/06_calendar_and_split.svg"
+  },
+  {
+    "name": "07_feature_justification",
+    "png": "figures/07_feature_justification.png",
+    "pdf": "figures/07_feature_justification.pdf",
+    "svg": "figures/07_feature_justification.svg"
+  }
+]

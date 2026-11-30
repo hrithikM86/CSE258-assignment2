@@ -1,0 +1,9 @@
+numpy
+pandas
+matplotlib
+pillow
+nbformat
+nbclient
+nbconvert
+ipykernel
+pypdf
