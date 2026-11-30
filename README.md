@@ -78,6 +78,14 @@ Amazon Beauty 2014 5-core contains 198,502 reviews, 22,363 users and 12,101 prod
 
 The suite is self-contained. Lecture benchmarks use model-independent loaders, ranking, metrics and checksum functions in `shared/`.
 
+## Exploratory analysis
+
+The completed EDA packages are indexed in [eda/README.md](eda/README.md).
+[Hrithik](eda/hrithik/README.md) provides the captioned findings PDF and five
+figure groups; [Vanshik](eda/vanshik/README.md) provides an executed notebook,
+HTML, seven figures and aggregate tables. Each package documents its definitions
+and reproduction commands.
+
 ## How to run
 
 Run from the repository root with the existing virtual environment active. For a fresh environment and checkout:

@@ -1,0 +1,11 @@
+{
+  "source_branch": "vanshik-eda",
+  "source_commit": "b16937021bf5f498915967ebaee398aa0a82a303",
+  "original_directory": "eda/",
+  "current_directory": "eda/vanshik/",
+  "changes": [
+    "Updated module names, output paths, repository-root resolution, notebook source paths and HTML source-path labels.",
+    "Preserved recorded numeric outputs and figures. No EDA or model runs were repeated during relocation."
+  ],
+  "original_artifact_manifest": "source_branch_artifact_manifest.json"
+}

@@ -1,0 +1,270 @@
+{
+  "users": 22363,
+  "items": 12101,
+  "reviews": 198502,
+  "train_events": 153776,
+  "val_events": 22363,
+  "test_events": 22363,
+  "density": 0.0007335227064174272,
+  "sparsity": 0.9992664772935825,
+  "date_min": "2002-06-12",
+  "date_max": "2014-07-23",
+  "span_years": 12.112251882272416,
+  "n_distinct_dates": 2927,
+  "reviews_by_year": {
+    "2002": 4,
+    "2003": 9,
+    "2004": 67,
+    "2005": 147,
+    "2006": 222,
+    "2007": 539,
+    "2008": 2085,
+    "2009": 3052,
+    "2010": 4757,
+    "2011": 12317,
+    "2012": 31743,
+    "2013": 85251,
+    "2014": 58309
+  },
+  "reviews_by_month_of_year": {
+    "1": 18707,
+    "2": 17954,
+    "3": 22441,
+    "4": 20970,
+    "5": 19517,
+    "6": 19519,
+    "7": 17377,
+    "8": 12216,
+    "9": 10084,
+    "10": 11077,
+    "11": 12549,
+    "12": 16091
+  },
+  "reviews_by_weekday": {
+    "0": 29964,
+    "1": 29960,
+    "2": 30575,
+    "3": 32757,
+    "4": 28333,
+    "5": 23652,
+    "6": 23261
+  },
+  "user_active_span_days_median": 365.0,
+  "items_first_review_year": {
+    "2002": 4,
+    "2003": 9,
+    "2004": 60,
+    "2005": 113,
+    "2006": 136,
+    "2007": 263,
+    "2008": 563,
+    "2009": 752,
+    "2010": 1252,
+    "2011": 2639,
+    "2012": 3290,
+    "2013": 2412,
+    "2014": 608
+  },
+  "star_counts": {
+    "1": 10526,
+    "2": 11456,
+    "3": 22248,
+    "4": 39741,
+    "5": 114531
+  },
+  "star_share": {
+    "1": 0.05302717352973774,
+    "2": 0.05771226486383009,
+    "3": 0.11207947526977058,
+    "4": 0.20020453194426252,
+    "5": 0.576976554392399
+  },
+  "rating_mean": 4.190391028805755,
+  "rating_std": 1.1665795141887423,
+  "rating_mean_by_year": {
+    "2002": 5.0,
+    "2003": 4.777777777777778,
+    "2004": 4.537313432835821,
+    "2005": 4.45578231292517,
+    "2006": 4.297297297297297,
+    "2007": 4.179962894248608,
+    "2008": 4.100719424460432,
+    "2009": 4.119921363040629,
+    "2010": 4.081143577885221,
+    "2011": 4.138182999106926,
+    "2012": 4.183284503670101,
+    "2013": 4.193921478926933,
+    "2014": 4.214409439366135
+  },
+  "user_mean_rating_q": {
+    "0.05": 3.0,
+    "0.25": 3.8,
+    "0.5": 4.285714285714286,
+    "0.75": 4.666666666666667,
+    "0.95": 5.0
+  },
+  "user_all_five_star_share": 0.12619058265885616,
+  "user_within_user_std_median": 0.894427190999916,
+  "item_mean_rating_q": {
+    "0.05": 3.2,
+    "0.25": 3.88,
+    "0.5": 4.25,
+    "0.75": 4.587301587301587,
+    "0.95": 5.0
+  },
+  "history_len": {
+    "min": 5,
+    "mean": 8.876358270357287,
+    "median": 6.0,
+    "p90": 14.0,
+    "p99": 43.0,
+    "max": 204
+  },
+  "frac_hist_gt_maxlen": 0.00684165809596208,
+  "frac_train_hist_gt_maxlen": 0.006081473863077404,
+  "frac_events_lost_to_truncation": 0.01921894993501325,
+  "frac_users_with_exactly_5": 0.3202611456423557,
+  "item_freq_all": {
+    "min": 5,
+    "median": 9.0,
+    "mean": 16.403768283612923,
+    "p90": 34.0,
+    "p99": 111.0,
+    "max": 431
+  },
+  "item_train_freq": {
+    "zero_items": 33,
+    "median": 7.0,
+    "p90": 27.0,
+    "max": 369
+  },
+  "share_top1pct_items": 0.10475461204421115,
+  "share_top10pct_items": 0.4277135746743106,
+  "share_top20pct_items": 0.5809865895557728,
+  "gini_items": 0.49860958538131706,
+  "gini_users": 0.3104153481214956,
+  "ties": {
+    "train_val": 10662,
+    "val_test": 9719,
+    "both": 6021,
+    "either": 14360,
+    "none": 8003
+  },
+  "val_unseen_targets": 51,
+  "test_unseen_targets": 52,
+  "test_unseen_in_train_only": 138,
+  "val_user_mean_overlap_note": "unseen = item with zero training interactions",
+  "items_with_text": 12094,
+  "items_without_text": 7,
+  "items_missing_from_meta": 0,
+  "items_with_title": 12094,
+  "items_with_desc": 11163,
+  "title_words": {
+    "median": 9.0,
+    "p90": 15.0,
+    "max": 137
+  },
+  "desc_words": {
+    "median": 50.0,
+    "p90": 171.0,
+    "max": 1710
+  },
+  "frac_desc_gt_128_words": 0.14420295843318734,
+  "frac_review_text_words_median": 59.0,
+  "review_words": {
+    "median": 59.0,
+    "p90": 186.0
+  },
+  "frac_events_with_text_item": 0.9993400570271332,
+  "rating_transition": {
+    "1": {
+      "1": 0.18289864641795972,
+      "2": 0.0933201276548916,
+      "3": 0.118631011334874,
+      "4": 0.1510949708374601,
+      "5": 0.4540552437548146
+    },
+    "2": {
+      "1": 0.08158183085964738,
+      "2": 0.11644586114154797,
+      "3": 0.15808347444964638,
+      "4": 0.21277019623468474,
+      "5": 0.43111863731447353
+    },
+    "3": {
+      "1": 0.0576417004048583,
+      "2": 0.0805161943319838,
+      "3": 0.17449392712550607,
+      "4": 0.2564271255060729,
+      "5": 0.4309210526315789
+    },
+    "4": {
+      "1": 0.041226690631318806,
+      "2": 0.06223320602111885,
+      "3": 0.14420916647944282,
+      "4": 0.31358121770388675,
+      "5": 0.4387497191642328
+    },
+    "5": {
+      "1": 0.040395494121698065,
+      "2": 0.04316985587092331,
+      "3": 0.08617246298391461,
+      "4": 0.15756800629642384,
+      "5": 0.6726941807270402
+    }
+  },
+  "corr_prev_next_rating": 0.20465185403707423,
+  "p_next5_given_prev5": 0.6726941807270402,
+  "p_next5_given_prev_le2": 0.44201610373313815,
+  "mean_rating_by_item_pop_decile": {
+    "0": 4.19570602807597,
+    "1": 4.210550964187328,
+    "2": 4.1570247933884295,
+    "3": 4.17784336875246,
+    "4": 4.182475731339368,
+    "5": 4.184561315635696,
+    "6": 4.200719734810644,
+    "7": 4.206165559742818,
+    "8": 4.2170758303237745,
+    "9": 4.172359146172777
+  },
+  "helpful_share_gt0": 0.4314717232068191,
+  "review_words_vs_rating": {
+    "1": 59.0,
+    "2": 64.0,
+    "3": 66.0,
+    "4": 70.0,
+    "5": 54.0
+  },
+  "gap_days": {
+    "median": 4.0,
+    "p90": 208.0,
+    "frac_zero": 0.4394370355230812,
+    "frac_le_1": 0.46640437381840477,
+    "frac_ge_30": 0.3368419259789144
+  },
+  "test_target_in_top10_pop": 0.011179179895362877,
+  "val_target_in_top10_pop": 0.01569556857308948,
+  "test_target_in_top100_pop": 0.05468854804811519,
+  "val_target_in_top100_pop": 0.07038411662120467,
+  "test_target_in_top1000_pop": 0.2566292536779502,
+  "val_target_in_top1000_pop": 0.3086347985511783,
+  "val_transition_seen_in_train": 0.11232839958860617,
+  "val_target_already_in_user_history": 0.0,
+  "timestamp_midnight_utc_share": 1.0,
+  "training_input_histories_over_50_count": 127,
+  "training_input_histories_over_50_share": 0.005679023386844341,
+  "training_next_item_positions_before_window_cap": 131413,
+  "training_next_item_positions_after_window_cap": 128031,
+  "training_next_item_positions_removed_by_window": 3382,
+  "validation_histories_over_50_count": 136,
+  "test_histories_over_50_count": 144,
+  "zero_gap_count": 77402,
+  "transition_count": 176139,
+  "exact_duplicate_rows_in_audit_columns": 0,
+  "repeated_user_item_pairs": 0,
+  "invalid_required_fields": 0,
+  "input_reviews_sha256": "e5925ec99023f1dc9c7d3dff7ef34cfeacd40d1b981b5525e1e4ba9c8abc18fe",
+  "input_metadata_sha256": "c7977dc0e0ead14ac7df8c1c6de74da00e4bebfad87a0f0c5763d4c5bc9b53a0",
+  "split_verification": "All training, validation and test rows match prepared CSVs in user, item, timestamp, rating and order."
+}

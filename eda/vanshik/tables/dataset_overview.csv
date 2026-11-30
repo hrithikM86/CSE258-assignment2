@@ -1,0 +1,11 @@
+Quantity,Value
+Reviews,198502.0
+Users,22363.0
+Products,12101.0
+Train reviews,153776.0
+Validation targets,22363.0
+Test targets,22363.0
+Median train history,4.0
+Train density (%),0.05682471093593328
+Boundary-tied users,14360.0
+Text-bearing products,12094.0

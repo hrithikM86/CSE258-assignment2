@@ -1,0 +1,13 @@
+Check against counts printed in the report (Table 1):
+  OK       users: computed 22363  report 22363
+  OK       items: computed 12101  report 12101
+  OK       reviews: computed 198502  report 198502
+  OK       train_events: computed 153776  report 153776
+  OK       val_events: computed 22363  report 22363
+  OK       test_events: computed 22363  report 22363
+  OK       items_with_text: computed 12094  report 12094
+  OK       items_without_text: computed 7  report 7
+  OK       val_unseen_targets: computed 51  report 51
+  OK       test_unseen_in_train_only: computed 138  report 138
+  OK       ties.either: computed 14360  report 14360
+  OK       ties.none: computed 8003  report 8003

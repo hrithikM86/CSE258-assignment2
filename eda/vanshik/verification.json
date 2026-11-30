@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "checks": [
+    "All source hashes remain unchanged, including raw metadata/reviews and frozen embeddings",
+    "User/item/rating/monthly totals, percentages, context retention, and tie cohorts reconcile",
+    "All seven 3520x1980 PNGs, seven vector PDFs/SVGs, and the combined seven-page PDF exist",
+    "Notebook is executed without errors; HTML is standalone with all seven figures embedded",
+    "All ten supplied lecture images recorded and mapped to the report coverage checklist"
+  ],
+  "input_files_verified": 12,
+  "figures": 7,
+  "executed_code_cells": 9
+}

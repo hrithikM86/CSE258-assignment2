@@ -1,0 +1,98 @@
+{
+  "README.md": {
+    "sha256": "b54038d82781cc03eb7c63f8142abbfad0f191b573ed253007678d5ab99fa082",
+    "bytes": 2377
+  },
+  "__init__.py": {
+    "sha256": "dd3f7f46838804ee6f5655d266e08c01c1eb400f7683f434576eb43fceb02f88",
+    "bytes": 53
+  },
+  "create_pdf.py": {
+    "sha256": "a001e978c53727c674f22a594a9ddbc2b7cd85171c45d95974770079b30fab0a",
+    "bytes": 15434
+  },
+  "eda_beauty_used.py": {
+    "sha256": "9676a4c542259cf3f4159f7a339e8ad641dd849b452cb9d3c6e50fbdfcb11e41",
+    "bytes": 27799
+  },
+  "eda_findings.pdf": {
+    "sha256": "32655d9982fea466f853aef42f9efc37207e8aca43d050c6b0a5fe7858128f21",
+    "bytes": 246000
+  },
+  "eda_findings.tex": {
+    "sha256": "e4cbe816a90b29fa747326f3b8bad9c7799e69605e17bbd4c3d24c84095e0cf0",
+    "bytes": 11523
+  },
+  "findings.md": {
+    "sha256": "94d159d3c7c0c88005e97ed51f1187034ae73644bb5bb476bafe1cf9363bbe09",
+    "bytes": 2442
+  },
+  "original/eda_beauty.ipynb": {
+    "sha256": "e3ecd93782b269bc7ec0538da799f4233542fb673978bcc9ada90997f9423c0e",
+    "bytes": 31994
+  },
+  "original/eda_beauty.py": {
+    "sha256": "a6d3c42d4ccb859ddf38de04e617f04450e9b5a7e0b1a4e90d49b0279c1df450",
+    "bytes": 27785
+  },
+  "output/eda_checks.txt": {
+    "sha256": "c8ec6618b10b1a01c9ab486fb737de0fb6e8980c7e8acf954d0329dbf80ab6d6",
+    "bytes": 688
+  },
+  "output/eda_summary_verified.json": {
+    "sha256": "ac8dc337cf21983eaa1cba4d1690baa5dd533eee52a439bf1cba862e294ebf23",
+    "bytes": 6977
+  },
+  "output/figures/E1_activity.pdf": {
+    "sha256": "ca01a87f2c44a0ebce77c779a9b89e1bac35847d8aef1de8fc3f5669e5814722",
+    "bytes": 19494
+  },
+  "output/figures/E1_activity.png": {
+    "sha256": "4ab5be8d4f6eead6bf3ce11fb1bc9441fb87d4a1346abb84687bbdd345cf2be8",
+    "bytes": 41711
+  },
+  "output/figures/E2_ratings_time.pdf": {
+    "sha256": "7460fea845fcc2bb7780be46cd4e661bb3ba5b31fedbff7b091e78f6541c7794",
+    "bytes": 18874
+  },
+  "output/figures/E2_ratings_time.png": {
+    "sha256": "b5f3558fdd3bb3d3e9359022946b418622d1327367e28bf22ab9df03eca8090d",
+    "bytes": 55552
+  },
+  "output/figures/E3_text_ties.pdf": {
+    "sha256": "f54ec89fcfab4eec684317c1f2a21da5d6a79f7af3a384b889023f0d0e6b68d9",
+    "bytes": 19299
+  },
+  "output/figures/E3_text_ties.png": {
+    "sha256": "aa82add2aa3586c0703b6d4f4246ddfa387539dd00e26ea23a9256a36bc7aaae",
+    "bytes": 59614
+  },
+  "output/figures/E4_rating_dynamics.pdf": {
+    "sha256": "e294cb19750b27fce45e67522850c9c637b01f2eb4ea783b1980901247e3626d",
+    "bytes": 18950
+  },
+  "output/figures/E4_rating_dynamics.png": {
+    "sha256": "17ac0d16e8fb42368ddbcf629f6d9e9f746752dc0cda567132489861c1dce443",
+    "bytes": 72357
+  },
+  "output/figures/E5_popularity_sequence.pdf": {
+    "sha256": "4d7f47fbcdcf31d64cf9829b80b656c8989019b1f742587ab6060d88d6970591",
+    "bytes": 19900
+  },
+  "output/figures/E5_popularity_sequence.png": {
+    "sha256": "0c9c8666b205baf326842723f5eac07f594956e7a3b0e7c868cc5d63f76088d0",
+    "bytes": 63232
+  },
+  "provenance.json": {
+    "sha256": "d75db7d77933de09aa725538e9dd0fd788f8ed961d9e3eedf4521c2d6b9185a1",
+    "bytes": 564
+  },
+  "requirements.txt": {
+    "sha256": "de670d2176ad6e71244cb4525c98d2c5fce62bb136de29efee5e9916b3dc9feb",
+    "bytes": 24
+  },
+  "verify_and_summarize.py": {
+    "sha256": "4a16d3d9d6ec1e5b8839c44f7c3a0c3b41f90568a551a078435fcab6d29d14ab",
+    "bytes": 3581
+  }
+}

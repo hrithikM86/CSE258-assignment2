@@ -1,0 +1,13 @@
+{
+  "source_archive_commit": "dc0708b9e5eb69fd3a1d8debb20172975b47face",
+  "uploaded_zip_sha256": "a61425d59bd06a3eef24c7240ddbcbe87245029535652dd58fdfb1e4b7e40ac3",
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "matplotlib": "3.11.2"
+  },
+  "provided_code_sha256": "a6d3c42d4ccb859ddf38de04e617f04450e9b5a7e0b1a4e90d49b0279c1df450",
+  "used_code_sha256": "9676a4c542259cf3f4159f7a339e8ad641dd849b452cb9d3c6e50fbdfcb11e41",
+  "modification": "Clarified 128-word plot reference; no model-token truncation measurement."
+}

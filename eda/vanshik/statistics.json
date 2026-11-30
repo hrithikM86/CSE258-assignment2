@@ -1,0 +1,149 @@
+{
+  "users": 22363,
+  "items": 12101,
+  "reviews": 198502,
+  "split_rows": {
+    "train": 153776,
+    "validation": 22363,
+    "test": 22363
+  },
+  "date_min_utc": "2002-06-12",
+  "date_max_utc": "2014-07-23",
+  "train_density_pct": 0.05682471093593328,
+  "full_density_pct": 0.07335227064174273,
+  "history_quantiles": {
+    "0": 3.0,
+    "25": 3.0,
+    "50": 4.0,
+    "75": 7.0,
+    "90": 12.0,
+    "95": 19.0,
+    "99": 41.0,
+    "100": 202.0
+  },
+  "full_history_quantiles": {
+    "0": 5.0,
+    "25": 5.0,
+    "50": 6.0,
+    "75": 9.0,
+    "90": 14.0,
+    "95": 21.0,
+    "99": 43.0,
+    "100": 204.0
+  },
+  "train_popularity_quantiles": {
+    "0": 0.0,
+    "25": 5.0,
+    "50": 7.0,
+    "75": 12.0,
+    "90": 27.0,
+    "95": 44.0,
+    "99": 97.0,
+    "100": 369.0
+  },
+  "popularity_gini": 0.5331985275046598,
+  "top_catalog_review_share_pct": {
+    "1": 11.326214753927792,
+    "5": 31.80015086879617,
+    "10": 45.308110498387265,
+    "20": 60.38913744667568
+  },
+  "ratings_counts": {
+    "train": {
+      "1": 7833,
+      "2": 8697,
+      "3": 17255,
+      "4": 31430,
+      "5": 88561
+    },
+    "validation": {
+      "1": 1254,
+      "2": 1342,
+      "3": 2505,
+      "4": 4178,
+      "5": 13084
+    },
+    "test": {
+      "1": 1439,
+      "2": 1417,
+      "3": 2488,
+      "4": 4133,
+      "5": 12886
+    }
+  },
+  "train_mean_rating": 4.197774685256477,
+  "train_five_star_pct": 57.59091145562376,
+  "users_all_five_star_train_pct": 19.60380986450834,
+  "metadata_products_matched": 12101,
+  "text_type_counts": {
+    "Title + description": 11163,
+    "Title only": 931,
+    "No text": 7
+  },
+  "text_available_items": 12094,
+  "text_missing_items": 7,
+  "text_available_catalog_pct": 99.94215354102967,
+  "text_available_interaction_pct": {
+    "train": 99.934970346478,
+    "validation": 99.91950990475338,
+    "test": 99.94186826454411
+  },
+  "cold_items_in_training": 33,
+  "cold_items_with_text": 33,
+  "cold_targets": {
+    "validation": 51,
+    "test": 138
+  },
+  "tie_group_counts": {
+    "0": 8003,
+    "1": 4641,
+    "2": 3698,
+    "3": 6021
+  },
+  "boundary_tied_users": 14360,
+  "no_boundary_ties": 8003,
+  "training_adjacent_gaps": 131413,
+  "training_same_timestamp_gap_pct": 43.390684331078354,
+  "stored_midnight_utc_pct": 100.0,
+  "required_raw_missing": {
+    "reviewerID": 0,
+    "asin": 0,
+    "overall": 0,
+    "unixReviewTime": 0
+  },
+  "repeated_user_item_pairs": 0,
+  "raw_split_replay_verified": true,
+  "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_norm_min": 0.9999998807907104,
+  "embedding_norm_max": 1.0000001192092896,
+  "manifest_sha256": "3ce6f8ad6b089575c54e22d0f4a897638e579aafdc702438c50cbc4e807999f7",
+  "inputs_sha256": {
+    "data/processed/beauty_5core/validation.csv": "7b42053d8ecbce6fbd66325710f5938cec90494ac9e00cf5a311d26d15d0ff77",
+    "data/processed/beauty_5core/item_ids.csv": "052e4e1938388b08f376046b73877731f2fbf3f885d9c2ec48726faabd3b2673",
+    "data/processed/beauty_5core/boundary_ties.csv": "cb87baf1094c97685433d23fb20b32c32e6940dd1c6e4467ace2e5e612840918",
+    "data/processed/beauty_5core/test.csv": "32414c2da093313a1e4eb9f1d168e411cf26253029cab18f057caeb2c575d9a4",
+    "data/processed/beauty_5core/user_ids.csv": "54c25ff9a1ed4f77293d97759f9a0ac8b51a501b6b191e733d99c7e1d4fd2b5d",
+    "data/processed/beauty_5core/train.csv": "2b2ebb01e13d443773afd34a6f9597ca5e6136de47998f9fbcf714a2a2574ba0",
+    "data/processed/beauty_5core/manifest.json": "3ce6f8ad6b089575c54e22d0f4a897638e579aafdc702438c50cbc4e807999f7",
+    "data/processed/beauty_5core/item_text_embeddings.npz": "e84bfe6408a1761e5ca0fed8c494a145a23bc959ae93e864465871c682c1fcd1",
+    "data/raw/reviews_Beauty_5.json.gz": "e5925ec99023f1dc9c7d3dff7ef34cfeacd40d1b981b5525e1e4ba9c8abc18fe",
+    "data/raw/meta_Beauty.json.gz": "c7977dc0e0ead14ac7df8c1c6de74da00e4bebfad87a0f0c5763d4c5bc9b53a0",
+    "runs/gsasrec_suite/all_users.csv": "39750232c58a6ad8069736ce6faa01172087a2b04260f18e22d83cac24e6990b",
+    "runs/gsasrec_suite/without_boundary_ties.csv": "b45fe0f4f5b7322d161e80f7556b105bcae82bcd9c9624d27fb1495288c59a07"
+  },
+  "analysis_timing": "Retrospective EDA after existing model runs. Train-derived summaries are distinguished from descriptive held-out audits. No refitting or retuning.",
+  "invariants_checked": [
+    "split checksums",
+    "raw review checksum",
+    "exact raw-order last-two split replay",
+    "IDs and ratings valid",
+    "no required missing fields",
+    "unique user-item pairs",
+    "full 5-core",
+    "boundary tie flags",
+    "text mask reconstructed from metadata",
+    "zero missing/padding vectors",
+    "normalized 384-dimensional vectors",
+    "cold-target counts"
+  ]
+}
