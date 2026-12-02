@@ -1,0 +1,29 @@
+{
+  "filename": "workbook.html",
+  "sha256": "5017769c05d47a5ff7dc34dae3710e45c329adfd36701994e1404b0d0a62c1ef",
+  "pre_blocks": 67,
+  "code_excerpts": {
+    "attention": {
+      "first_line": 37,
+      "lines": 10,
+      "sha256": "4d333292572800d7e6cadba41025ddbfc199453dfb31957956d0a2b0ee15f69a"
+    },
+    "loss": {
+      "first_line": 156,
+      "lines": 9,
+      "sha256": "cbaa3dcb333294ec6a010c7de4ac9bf0a36eb1cdd948b6f4f97a91350c68a8a5"
+    },
+    "confidence": {
+      "first_line": 28,
+      "lines": 6,
+      "sha256": "2bf50d041b5d82cf0e9ff4120d75c1246f1c42285235fcdd88bd136b78106f22"
+    },
+    "ranking": {
+      "first_line": 39,
+      "lines": 11,
+      "sha256": "6a249fcdb23f57f52b421c1911445d47b50cbae49f47f3014c930d914bb2cf04"
+    }
+  },
+  "results_source": "First workbook results table with Model, Family and Test NDCG@10 columns",
+  "no_workbook_modification": true
+}

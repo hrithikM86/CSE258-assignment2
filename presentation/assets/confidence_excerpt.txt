@@ -1,0 +1,6 @@
+            with torch.no_grad():
+                pos_scores = (states.detach() * model.item_embeddings(positives)).sum(-1)
+                neg_scores = (states.detach()[:, None] * model.item_embeddings(negatives)).sum(-1)
+                confidence = torch.sigmoid(pos_scores - neg_scores.max(-1).values)
+                fractions = 0.5 * (2 * confidence - 1).clamp(0, 1)
+                counts = torch.floor(count * fractions + 0.5).long().numpy()

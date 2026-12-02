@@ -1,0 +1,9 @@
+    count = negatives.shape[-1]
+    alpha = count / (num_items - 1)
+    beta = 1 - t * (1 - alpha)
+    # Average over positions and sum candidate terms, matching SASRec's BCE
+    # scale at k=1. Use this same convention in all three arms.
+    return (
+        beta * F.softplus(-positive_logits)
+        + F.softplus(negative_logits).sum(-1)
+    ).mean()

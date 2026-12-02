@@ -1,0 +1,12 @@
+{
+  "slides": 35,
+  "main_slides": 31,
+  "appendix_slides": 4,
+  "script_seconds": 1200,
+  "speaker_seconds": {
+    "Vanshik": 600,
+    "Hrithik": 600
+  },
+  "spoken_words": 2560,
+  "layout_warnings": []
+}

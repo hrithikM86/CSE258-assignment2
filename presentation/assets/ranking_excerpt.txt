@@ -1,0 +1,11 @@
+        history_columns = torch.as_tensor(history, device=scores.device) - 1
+        scores[row, history_columns] = -torch.inf
+
+    item_ids = torch.arange(1, scores.size(1) + 1, device=scores.device)
+    target_ids = torch.as_tensor(targets, device=scores.device)
+    target_scores = scores.gather(1, (target_ids - 1).unsqueeze(1))
+
+    # When scores tie, the smaller item ID ranks first.
+    higher = scores > target_scores
+    tied_ahead = (scores == target_scores) & (item_ids < target_ids.unsqueeze(1))
+    return 1 + (higher | tied_ahead).sum(dim=1)

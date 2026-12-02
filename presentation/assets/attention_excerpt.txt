@@ -1,0 +1,10 @@
+        q = split_heads(self.query(queries))
+        k = split_heads(self.key(sequence))
+        v = split_heads(self.value(sequence))
+        logits = (q @ k.transpose(-2, -1)) / math.sqrt(self.head_size)
+        causal = torch.ones(length, length, device=sequence.device, dtype=torch.bool).tril()
+        # Match the reference's state-derived key and query masks. A finite
+        # sentinel also avoids NaNs at the all-masked left-padding positions.
+        key_mask = sequence.abs().sum(-1).ne(0)
+        allowed = causal[None, None] & key_mask[:, None, None, :]
+        weights = torch.softmax(logits.masked_fill(~allowed, -(2**32) + 1), dim=-1)
